@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор цены дизтоплива с учётом скидки</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.3);
+    max-width: 560px;
+    width: 100%;
+    padding: 32px;
+  }
+  h1 { font-size: 22px; color: #1e3c72; margin-bottom: 6px; }
+  .subtitle { color: #667; font-size: 14px; margin-bottom: 24px; }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: #222; min-width: 150px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .dot.lukoil { background: #e01e2d; }
+  .dot.tatneft { background: #0aa14e; }
+  .dot.gazprom { background: #1d6fb8; }
+  .inputwrap { display: flex; align-items: center; gap: 6px; }
+  .inputwrap input {
+    width: 110px;
+    padding: 10px 12px;
+    border: 2px solid #dde3ea;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: right;
+    transition: border-color .2s;
+  }
+  .inputwrap input:focus { outline: none; border-color: #2a5298; }
+  .unit { color: #889; font-size: 14px; }
+  .disc { color: #889; font-size: 12px; }
+  .btn {
+    margin-top: 24px;
+    width: 100%;
+    padding: 14px;
+    background: #2a5298;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .btn:hover { background: #1e3c72; }
+  .btn.clear { background: #eef1f6; color: #1e3c72; margin-top: 10px; }
+  .btn.clear:hover { background: #e0e5ee; }
+  .results { margin-top: 24px; display: none; }
+  .results.show { display: block; }
+  .result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #f5f7fa;
+  }
+  .result-row .name { font-weight: 600; color: #222; }
+  .result-row .price { font-size: 18px; font-weight: 700; }
+  .result-row .saving { font-size: 12px; color: #777; margin-top: 2px; }
+  .best { background: #e8f7ee; border: 2px solid #0aa14e; }
+  .best .price { color: #0a7a3c; }
+  .badge {
+    font-size: 11px;
+    background: #0aa14e;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 20px;
+    margin-left: 8px;
+    font-weight: 600;
+  }
+  .liters-box {
+    margin-top: 16px;
+    padding: 16px;
+    background: #f5f7fa;
+    border-radius: 10px;
+  }
+  .liters-box label { font-size: 14px; color: #556; display: block; margin-bottom: 8px; }
+  .liters-row { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; }
+  .liters-row .sum { font-weight: 700; color: #1e3c72; }
+  .hint { font-size: 12px; color: #99a; margin-top: 16px; text-align: center; }
+  input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>&#9981; Калькулятор цены дизтоплива</h1>
+  <div class="subtitle">Введите цену с ценника стелы — калькулятор пересчитает её с учётом скидки сети</div>
+
+  <div class="row">
+    <div class="brand"><span class="dot lukoil"></span>Лукойл</div>
+    <div class="inputwrap">
+      <input type="number" id="lukoil" step="0.01" min="0" placeholder="0.00">
+      <span class="unit">₽/л</span>
+      <span class="disc">−6,4%</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="brand"><span class="dot tatneft"></span>Татнефть</div>
+    <div class="inputwrap">
+      <input type="number" id="tatneft" step="0.01" min="0" placeholder="0.00">
+      <span class="unit">₽/л</span>
+      <span class="disc">−6%</span>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="brand"><span class="dot gazprom"></span>Газпромнефть</div>
+    <div class="inputwrap">
+      <input type="number" id="gazprom" step="0.01" min="0" placeholder="0.00">
+      <span class="unit">₽/л</span>
+      <span class="disc">−0,1%</span>
+    </div>
+  </div>
+
+  <button class="btn" onclick="calc()">Рассчитать</button>
+  <button class="btn clear" onclick="clearAll()">Очистить</button>
+
+  <div class="results" id="results">
+    <div id="resultRows"></div>
+    <div class="liters-box">
+      <label>Стоимость за объём (укажите литры):</label>
+      <div class="inputwrap" style="margin-bottom:10px;">
+        <input type="number" id="liters" step="0.1" min="0" placeholder="0" style="width:110px;" oninput="calcLiters()">
+        <span class="unit">л</span>
+      </div>
+      <div id="literRows"></div>
+    </div>
+  </div>
+
+  <div class="hint">Скидки: Лукойл 6,4% &middot; Татнефть 6% &middot; Газпромнефть 0,1%</div>
+</div>
+
+<script>
+const RATES = [
+  { id: 'lukoil',  name: 'Лукойл',        disc: 0.064, discTxt: '6,4%' },
+  { id: 'tatneft', name: 'Татнефть',      disc: 0.06,  discTxt: '6%'   },
+  { id: 'gazprom', name: 'Газпромнефть',  disc: 0.001, discTxt: '0,1%' }
+];
+
+function fmt(v) {
+  return v.toLocaleString('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function getPrices() {
+  const res = [];
+  let valid = true;
+  RATES.forEach(r => {
+    const el = document.getElementById(r.id);
+    const v = parseFloat(el.value);
+    if (isNaN(v) || v <= 0) valid = false;
+    res.push({ ...r, base: v, final: v * (1 - r.disc) });
+  });
+  return valid ? res : null;
+}
+
+function calc() {
+  const prices = getPrices();
+  const box = document.getElementById('results');
+  if (!prices) {
+    box.classList.remove('show');
+    alert('Введите цену для всех трёх сетей (число больше нуля).');
+    return;
+  }
+  const min = Math.min(...prices.map(p => p.final));
+  let html = '';
+  prices.forEach(p => {
+    const isBest = p.final === min;
+    html += '<div class="result-row ' + (isBest ? 'best' : '') + '">' +
+      '<div><span class="name">' + p.name + (isBest ? '<span class="badge">ВЫГОДНЕЕ</span>' : '') + '</span>' +
+      '<div class="saving">' + fmt(p.base) + ' ₽/л со скидкой ' + p.discTxt + '</div></div>' +
+      '<div><div class="price">' + fmt(p.final) + ' ₽/л</div></div></div>';
+  });
+  document.getElementById('resultRows').innerHTML = html;
+  box.classList.add('show');
+  calcLiters();
+}
+
+function calcLiters() {
+  const prices = getPrices() || (function(){
+    // при пересчёте литров читаем даже частично введённые цены
+    return RATES.map(r => ({ ...r, base: parseFloat(document.getElementById(r.id).value) || 0, final: (parseFloat(document.getElementById(r.id).value) || 0) * (1 - r.disc) }));
+  })();
+  const L = parseFloat(document.getElementById('liters').value) || 0;
+  let html = '';
+  prices.forEach(p => {
+    if (p.base > 0 && L > 0) {
+      html += '<div class="liters-row"><span>' + p.name + '</span>' +
+        '<span class="sum">' + fmt(p.final * L) + ' ₽</span></div>';
+    }
+  });
+  document.getElementById('literRows').innerHTML = html;
+}
+
+function clearAll() {
+  RATES.forEach(r => document.getElementById(r.id).value = '');
+  document.getElementById('liters').value = '';
+  document.getElementById('results').classList.remove('show');
+}
+
+document.querySelectorAll('input').forEach(el => {
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') calc(); });
+});
+</script>
+</body>
+</html>
