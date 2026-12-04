@@ -111,7 +111,7 @@
   <div class="subtitle">Введите цену с ценника стелы — калькулятор пересчитает её с учётом скидки сети</div>
 
   <div class="row">
-    <div class="brand"><span class="dot lukoil"></span>Лукойл</div>
+    <div class="brand"><span class="dot lukoil"></span>ЛУКОЙЛ (платина) ВТК</div>
     <div class="inputwrap">
       <input type="number" id="lukoil" step="0.01" min="0" placeholder="0.00">
       <span class="unit">₽/л</span>
@@ -129,11 +129,11 @@
   </div>
 
   <div class="row">
-    <div class="brand"><span class="dot gazprom"></span>Газпромнефть</div>
+    <div class="brand"><span class="dot gazprom"></span>АЗС без скидок</div>
     <div class="inputwrap">
       <input type="number" id="gazprom" step="0.01" min="0" placeholder="0.00">
       <span class="unit">₽/л</span>
-      <span class="disc">−0,1%</span>
+      <span class="disc">−0%</span>
     </div>
   </div>
 
@@ -152,14 +152,14 @@
     </div>
   </div>
 
-  <div class="hint">Скидки: Лукойл 6,4% &middot; Татнефть 6% &middot; Газпромнефть 0,1%</div>
+  <div class="hint">Скидки: ЛУКОЙЛ (платина) ВТК 6,4% &middot; Татнефть 6% &middot; АЗС без скидок 0%</div>
 </div>
 
 <script>
 const RATES = [
-  { id: 'lukoil',  name: 'Лукойл',        disc: 0.064, discTxt: '6,4%' },
+  { id: 'lukoil',  name: 'ЛУКОЙЛ (платина) ВТК',        disc: 0.064, discTxt: '6,4%' },
   { id: 'tatneft', name: 'Татнефть',      disc: 0.06,  discTxt: '6%'   },
-  { id: 'gazprom', name: 'Газпромнефть',  disc: 0.001, discTxt: '0,1%' }
+  { id: 'gazprom', name: 'АЗС без скидок',  disc: 0,     discTxt: '0%' }
 ];
 
 function fmt(v) {
