@@ -137,7 +137,7 @@
     <div class="inputwrap">
       <input type="number" id="tatneft" step="0.01" min="0" placeholder="0.00">
       <span class="unit">₽/л</span>
-      <span class="disc">−0%</span>
+      <span class="disc">−6%</span>
     </div>
   </div>
 
@@ -165,13 +165,13 @@
     </div>
   </div>
 
-  <div class="hint">Скидки: ЛУКОЙЛ (платина) ВТК 6,4% &middot; Татнефть 0% &middot; АЗС без скидок 0%</div>
+  <div class="hint">Скидки: ЛУКОЙЛ (платина) ВТК 6,4% &middot; Татнефть 6% &middot; АЗС без скидок 0%</div>
 </div>
 
 <script>
 const RATES = [
   { id: 'lukoil',  name: 'ЛУКОЙЛ (платина) ВТК',        disc: 0.064, discTxt: '6,4%' },
-  { id: 'tatneft', name: 'Татнефть',      disc: 0.00,  discTxt: '0%'   },
+  { id: 'tatneft', name: 'Татнефть',      disc: 0.06,  discTxt: '6%'   },
   { id: 'gazprom', name: 'АЗС без скидок',  disc: 0,     discTxt: '0%' }
 ];
 
@@ -240,4 +240,4 @@ document.querySelectorAll('input').forEach(el => {
 });
 </script>
 </body>
-</html>  
+</html>
