@@ -73,6 +73,24 @@
   }
   .btn-calc { background:#e01a22; color:#fff; }
   .btn-clear { background:#2c3540; color:#c8d0d8; }
+  .maplink {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-top:14px; padding:15px 18px;
+    background:linear-gradient(135deg,#e01a22,#b01119);
+    color:#fff; font-size:1.12rem; font-weight:800;
+    border-radius:12px; text-decoration:none;
+    letter-spacing:0.2px;
+    box-shadow:0 4px 18px rgba(224,26,34,0.4);
+  }
+  .maplink:hover { background:linear-gradient(135deg,#f22b33,#c3151d); }
+  .maplink .arr { display:inline-block; transition:transform .2s; }
+  .maplink:hover .arr { transform:translateX(5px); }
+  .maplink-foot {
+    display:inline-block; margin-top:10px; padding:9px 16px;
+    background:#22303a; color:#ffd6d8; font-size:0.95rem; font-weight:700;
+    border:1px solid #4a3a3c; border-radius:8px; text-decoration:none;
+  }
+  .maplink-foot:hover { background:#2c3d49; color:#fff; }
   .volblock {
     margin-top:22px; padding-top:18px; border-top:1px solid #2c3540;
   }
@@ -96,6 +114,7 @@
     <div class="label"><span class="dot dot-lukoil"></span>ЛУКОЙЛ (платина) ВТК <span class="badge badge-disc">−6,5%</span></div>
     <div class="inputwrap"><input type="number" id="lukoil" step="0.01" placeholder="0,00"><span class="unit">₽/л</span></div>
   </div>
+    <a class="maplink" href="https://yandex.ru/maps/?ll=62.933550%2C61.197928&mode=usermaps&source=constructorLink&um=constructor%3A8e3550e576a9a4caeb9d849c71b0bc35ed49c3c9b5708009e524708c6f7dac6f&z=3.79" target="_blank" rel="noopener">🗺️&nbsp; КАРТА СКИДОЧНЫХ АЗС ЛУКОЙЛ <span class="arr">→</span></a>
 
   <div class="row">
     <div class="label"><span class="dot dot-gazprom"></span>Газпром <span class="badge badge-mrk">+3,75% наценка</span></div>
@@ -124,6 +143,7 @@
   </div>
 
   <div class="foot">Скидки и наценка к стеле: ЛУКОЙЛ (платина) ВТК −6,5% &middot; Газпром <b>+3,75% (наценка)</b> &middot; АЗС без скидок 0%</div>
+  <a class="maplink-foot" href="https://yandex.ru/maps/?ll=62.933550%2C61.197928&mode=usermaps&source=constructorLink&um=constructor%3A8e3550e576a9a4caeb9d849c71b0bc35ed49c3c9b5708009e524708c6f7dac6f&z=3.79" target="_blank" rel="noopener">🗺️ Открыть карту скидочных АЗС ЛУКОЙЛ →</a>
 </div>
 
 <script>
